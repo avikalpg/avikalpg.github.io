@@ -16,6 +16,10 @@ Personal website served by GitHub Pages straight from `master`. It is plain stat
   - `blog/template.html` is the starting point for new articles.
 - `src/blog_lists.py` generates the files in `blog/list_pages/`. Do not edit those files by hand.
 
+## PWA
+
+The site is installable as a PWA: `manifest.webmanifest` and `sw.js` live at the root, with icons in `images/icons/` plus `favicon.ico` and `apple-touch-icon.png` at the root (all made from `images/logos/avikalp_logo-highres.png`). Only the three main pages (`index.html`, `projects/index.html`, `blog/index.html`) carry the icon, manifest and service-worker tags in their `<head>`; copy that block into any new top-level page. Blog articles and the `archive/` pages deliberately don't have the block: browsers fetch `/favicon.ico` and `/apple-touch-icon.png` from the site root automatically, and `blog/article.js` registers the service worker for articles (archive pages don't get offline support). `sw.js` is network-first; bump `CACHE_NAME` if you ever need to clear visitors' caches.
+
 ## Blog workflow
 
 1. Copy `blog/template.html` into `blog/articles/`. Name it `YYYYMMDD_slug.html` (recent convention).

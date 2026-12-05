@@ -1,3 +1,9 @@
+// Turn on offline support for readers who land directly on an article.
+// (Article favicons come from /favicon.ico and /apple-touch-icon.png at the site root.)
+if ('serviceWorker' in navigator) {
+	navigator.serviceWorker.register('/sw.js');
+}
+
 document.addEventListener('DOMContentLoaded', function () {
 	fillDateFromMetaToBody();
 	addCounterElements();
