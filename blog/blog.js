@@ -131,12 +131,19 @@ $(document).ready(function () {
 				}
 			});
 
-			// Rewrite script sources
+			// Pull the article's scripts out so jQuery doesn't run them on insert.
+			// jQuery runs them before external libraries (e.g. Chart.js) have
+			// finished loading, and module scripts can't hook into page load,
+			// which has already happened. runArticleScripts() runs them in order.
+			let articleScripts = [];
 			tempDiv.find('script').each(function () {
 				let originalSrc = $(this).attr('src');
-				if (originalSrc) {
-					$(this).attr('src', rewriteResourcePath(originalSrc));
-				}
+				articleScripts.push({
+					src: originalSrc ? rewriteResourcePath(originalSrc) : null,
+					type: $(this).attr('type') || '',
+					code: $(this).text()
+				});
+				$(this).remove();
 			});
 
 			// Rewrite link href for stylesheets
@@ -152,6 +159,8 @@ $(document).ready(function () {
 			articleContainer.append(tempDiv.html());
 
 			$("section#content").html(articleContainer);
+			fillDateFromMetaToBody();
+			runArticleScripts(articleScripts).then(renderMermaidDiagrams);
 			// Run the addCounterElements function from articles.js
 			if (typeof addCounterElements === 'function') {
 				addCounterElements();
@@ -172,6 +181,58 @@ $(document).ready(function () {
 		}).fail(function () {
 			console.error("Failed to load article: " + articleUrl);
 		});
+	}
+
+	// Scripts this page already loads; articles include them too but must not
+	// run them twice.
+	const PAGE_SCRIPTS = ['article.js'];
+
+	function loadExternalScript(src) {
+		return new Promise(function (resolve) {
+			let script = document.createElement('script');
+			script.src = src;
+			script.onload = resolve;
+			script.onerror = function () {
+				console.error("Failed to load article script: " + src);
+				resolve();
+			};
+			document.body.appendChild(script);
+		});
+	}
+
+	async function runArticleScripts(scripts) {
+		for (let s of scripts) {
+			if (s.src) {
+				let fileName = s.src.split('/').pop();
+				if (PAGE_SCRIPTS.includes(fileName)) continue;
+				await loadExternalScript(s.src);
+			} else {
+				// Inline module scripts load mermaid and call initialize() with
+				// startOnLoad, which never fires here; renderMermaidDiagrams()
+				// handles that instead.
+				if (s.type === 'module' && s.code.includes('mermaid')) continue;
+				let script = document.createElement('script');
+				if (s.type) script.type = s.type;
+				// Wrap classic scripts in a block so top-level const/let don't
+				// clash when the same article is opened twice.
+				script.textContent = s.type === 'module' ? s.code : '{\n' + s.code + '\n}';
+				document.body.appendChild(script);
+			}
+		}
+	}
+
+	function renderMermaidDiagrams() {
+		let nodes = document.querySelectorAll('section#content pre.mermaid');
+		if (!nodes.length) return;
+		import('https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs')
+			.then(function (module) {
+				let mermaid = module.default;
+				mermaid.initialize({ startOnLoad: false });
+				return mermaid.run({ nodes: nodes });
+			})
+			.catch(function (error) {
+				console.error("Failed to render mermaid diagrams: " + error);
+			});
 	}
 
 	// Event delegation for menu items
