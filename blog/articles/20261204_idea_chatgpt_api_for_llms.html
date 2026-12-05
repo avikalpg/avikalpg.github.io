@@ -57,8 +57,10 @@
 
 	<h3>What I'd build: an online identity from my real thoughts</h3>
 	<p>Picture an X (Twitter) profile that regularly posts insights like that one: specific views that came up while I
-		was working through real problems. I'm already doing a manual version of this: I recently started an Instagram
-		channel, <a href="https://www.instagram.com/contrarian.techie/">@contrarian.techie</a>, and I find ideas for its videos by scrolling through my recent chats.</p>
+		was working through real problems. Since I had this idea, I've also started an Instagram channel, <a
+			href="https://www.instagram.com/contrarian.techie/">@contrarian.techie</a>. If I've already put an opinion
+		into words, recording myself saying it is the easy part. For now, I find those opinions by scrolling through my
+		recent chats.</p>
 	<pre class="mermaid">
 		flowchart LR
 		chats[("My ChatGPT<br/>conversations")] --> api["Authenticated API<br/>(doesn't exist yet)"]:::missing
@@ -115,24 +117,15 @@
 				their ChatGPT account to other apps</a>.</li>
 	</ul>
 
-	<h3>Why the data export isn't enough</h3>
-	<p>Scrolling through chats for my Instagram ideas works, but it's exactly the kind of chore a program should do
-		for me. The obvious way to automate it is to request the export (a zip with a <code>conversations.json</code> file)
-		every month and run a script on it. That has three problems:</p>
-	<ul>
-		<li><b>It's a chore.</b> Each export is a manual request from the settings page and a download link by email.
-			A system that's supposed to save me effort shouldn't depend on me remembering to do that.</li>
-		<li><b>It's all of my chats.</b> I could filter the file before handing it to an app, but I can't give the app
-			access to just my work projects, or take that access back later. Once the app has a copy, it keeps it.</li>
-		<li><b>It's always behind.</b> Even a monthly export lags by weeks, and I'd want to post every week. If the
-			system posts something I said a long time ago, it may no longer be relevant, and I may not
-			believe it anymore.</li>
-	</ul>
+	<h3>What about the data export?</h3>
+	<p>Scrolling through chats by hand is exactly the kind of chore a program should do for me. The simplest version
+		would request the export (a zip with a <code>conversations.json</code> file) and run a script on it, on my own
+		computer. That would work. But it only runs when my computer is on and I remember to export, and it's only as
+		current as the last export.</p>
 	<p class="callout">Opinions have a shelf life.</p>
-	<p>A browser extension that captures chats as I have them would fix the delay on my laptop, but not on my phone or
-		in the desktop app, and it can break whenever ChatGPT changes its page.</p>
-	<p>To be honest, a local script on a monthly export would make a decent first version, and I may build one. But
-		it would only ever be as current as my last export, which is why I'd still want the API.</p>
+	<p>If the system posts something I said months ago, it may no longer be relevant, and I may not believe it
+		anymore. That's why I'd rather have something that stays current on its own, like an API. But I'm not attached
+		to how it's built. If there's a good way to do this already, I want to hear about it.</p>
 
 	<h3>Why doesn't this exist?</h3>
 	<p>I can only guess. Your history makes ChatGPT more useful the longer you stay, so letting it flow to other tools
