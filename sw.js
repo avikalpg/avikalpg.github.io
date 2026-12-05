@@ -23,9 +23,25 @@ self.addEventListener('activate', function (event) {
 				.map(function (name) { return caches.delete(name); }));
 		}).then(function () {
 			return self.clients.claim();
-		})
+		}).then(cacheOpenPages)
 	);
 });
+
+// The page that registered this worker finished loading before the worker
+// existed, so it never went through the fetch handler. Cache it now so the
+// first page someone visits also works offline.
+function cacheOpenPages() {
+	return self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(function (clients) {
+		const urls = clients
+			.map(function (client) { return client.url.split('#')[0]; })
+			.filter(function (url) { return new URL(url).origin === self.location.origin; });
+		return caches.open(CACHE_NAME).then(function (cache) {
+			return Promise.all(urls.map(function (url) {
+				return cache.add(url).catch(function () { /* offline or gone; skip */ });
+			}));
+		});
+	});
+}
 
 self.addEventListener('fetch', function (event) {
 	const request = event.request;
@@ -38,7 +54,10 @@ self.addEventListener('fetch', function (event) {
 		fetch(request).then(function (response) {
 			if (response.ok) {
 				const copy = response.clone();
-				caches.open(CACHE_NAME).then(function (cache) { cache.put(request, copy); });
+				// Keep the worker alive until the copy is stored.
+				event.waitUntil(caches.open(CACHE_NAME).then(function (cache) {
+					return cache.put(request, copy);
+				}));
 			}
 			return response;
 		}).catch(function () {
