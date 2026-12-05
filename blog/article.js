@@ -1,7 +1,11 @@
 document.addEventListener('DOMContentLoaded', function () {
 	fillDateFromMetaToBody();
 	addCounterElements();
-	addArticleNavigation();
+	// Only standalone article pages get previous/next links. blog/index.html also
+	// loads this file, and there the relative list path does not resolve.
+	if (document.body.classList.contains('article-full-view')) {
+		addArticleNavigation();
+	}
 });
 
 /** Write the date based on the page's meta tag. */
