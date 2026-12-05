@@ -283,3 +283,15 @@
 		grid-column: 1;
 	}
 }
+/* Pull-quote callouts for an article's key ideas */
+.article-full-view .callout {
+	font-family: var(--heading-font);
+	font-size: var(--font-size-h4);
+	line-height: var(--line-height-heading);
+	color: var(--accent-color);
+	border-top: 2px solid var(--accent-color);
+	border-bottom: 2px solid var(--accent-color);
+	padding: 16px 0;
+	margin: 32px 0;
+	text-align: center;
+}
