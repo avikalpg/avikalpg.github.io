@@ -25,7 +25,7 @@ Personal website served by GitHub Pages straight from `master`. It is plain stat
    pip install -r src/requirements.txt
    cd src && python3 blog_lists.py
    ```
-   The GitHub Action `.github/workflows/blog_list_update.yml` runs this automatically on PRs and commits the result back to the PR branch. Pull before you push again.
+   The GitHub Action `.github/workflows/blog_list_update.yml` runs this automatically on PRs from this repo and commits the result back to the PR branch (it can't push to branches of PRs from forks). Pull before you push again.
 
 Missing `title`, `description` or `tags` meta makes the script crash. Unknown tags raise a `KeyError`.
 
