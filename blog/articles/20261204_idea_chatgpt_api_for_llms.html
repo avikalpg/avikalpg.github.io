@@ -6,7 +6,7 @@
 	<meta name="title" content="Idea: An API for My Own ChatGPT Conversations">
 	<meta name="image" content="">
 	<meta name="description"
-		content="My ChatGPT history is the most honest record of how I think. Why can't I plug it into other tools, like one that turns my real thoughts into an online identity?">
+		content="My ChatGPT history is an unpolished record of how I think. Why can't I plug it into other tools, like one that turns my real thoughts into an online identity?">
 	<meta name="tags" content="tec, ent">
 	<meta name="date" content="4th December 2026">
 	<link rel="preconnect" href="https://fonts.googleapis.com">
@@ -49,8 +49,8 @@
 	<blockquote>Category leadership comes from execution and customer growth. Publicity only helps if it changes how
 		many customers know about you or trust you. Otherwise it buys you perceived leadership, not the real kind.
 	</blockquote>
-	<p>No ghostwriting tool would have produced that post, because the opinion came from a real decision I was
-		weighing.</p>
+	<p>A tool that only had my writing samples and a list of topics couldn't have produced that post, because the
+		opinion came from a real decision I was weighing.</p>
 
 	<h3>What I'd build: an online identity from my real thoughts</h3>
 	<p>Picture an X (Twitter) profile that regularly posts insights like that one: specific views that came up while I
@@ -61,23 +61,14 @@
 		api --> extract["Find the beliefs I state,<br/>defend or adopt"]
 		extract --> review{"I review"}
 		review --> |Approve|post["Post on a<br/>regular schedule"]
-		review --> |Edit or reject|extract
+		review --> |Reject|discard["Discard"]
 		post --> audience(("Followers who come<br/>for <b>my</b> ideas"))
 		classDef missing fill:#ffe0e0,stroke:#d95050,stroke-width:2px,color:#000000,stroke-dasharray: 5 5
 	</pre>
 	<center style="margin-top: -20px;"><strong>The pipeline I wish I could build</strong></center>
-	<p>Most of my best thinking never gets published. It sits in chat threads I never open again. A system that
-		surfaces those ideas and posts them consistently could help me build a following around my actual point of
-		view, without me having to become a full-time content creator.</p>
-
-	<h3>Whose ideas are they?</h3>
-	<p>An obvious objection: half of a ChatGPT history is ChatGPT talking. Shouldn't the extractor ignore everything
-		the AI says?</p>
-	<p>I don't think it's that simple. When I state a belief, it steers the rest of the conversation. And what ChatGPT
-		says back changes how I think, as it did with the perceived-versus-actual distinction above. The useful unit
-		is the exchange, not my messages alone. What the extractor should look for are positions I state, defend
-		against pushback, or explicitly adopt from the AI's reply. If I didn't engage with something the AI said, it
-		isn't mine.</p>
+	<p>Opinions like that sit in chat threads I never open again. A system that surfaces them and posts them
+		consistently could help me build a following around my actual point of view, without me having to become a
+		full-time content creator.</p>
 
 	<h3>Why not use existing AI ghostwriting tools?</h3>
 	<p>There are plenty of tools that will write social media posts "in your voice". A good friend of mine uses one of
@@ -87,28 +78,40 @@
 		of news. It doesn't make him a thought leader. Here is a typical post (I've hidden his name and photo):</p>
 	<img src="res/20261204_2pr_news_post.webp" style="max-width: 100%;"
 		alt="A LinkedIn post summarising the DIFC consultation on amendments to its Data Protection Regulations: three proposed changes, a quote from DIFC's Chief Legal Officer, and a closing question asking readers whether they would support a mandatory Autonomous Systems Officer role." />
-	<p>It's accurate and well organised. It lists the three proposed changes, quotes an official, and ends by asking
-		readers where they stand. The one thing it never says is where <i>he</i> stands.</p>
-	<p>Their problem is the input. They work from writing samples and a list of topics, so they produce plausible
-		filler. The ingredient they're missing is a large, honest record of how a specific person reasons, and that's
-		what a conversation history is.</p>
+	<p>It's accurate and well organised, but the one thing it never says is where <i>he</i> stands.</p>
+	<p>The problem is the input. The tools I've seen, 2pr.io included, work from news, writing samples and topics, so
+		they produce plausible posts with no point of view in them. What they're missing is a large, honest record of
+		how a specific person reasons, and a conversation history is exactly that.</p>
 	<ul>
 		<li><b>Generic ghostwriting:</b> the AI comes up with the ideas and imitates your style.</li>
-		<li><b>What I want:</b> the ideas are already mine. The AI only finds them and formats them.</li>
+		<li><b>What I want:</b> the ideas start with me. The AI helps me find them and put them into words.</li>
 	</ul>
+
+	<h3>Whose ideas are they?</h3>
+	<p>An obvious objection: half of a ChatGPT history is ChatGPT talking. I don't think the extractor should ignore
+		it. My beliefs steer the conversation, and the replies shape how I think, as the perceived-versus-actual
+		distinction did above. What matters is what I engage with: positions I state, defend against pushback, or
+		explicitly adopt. If I didn't engage with something the AI said, it isn't mine.</p>
 
 	<h3>What exists today</h3>
 	<p>Before publishing this, I checked again (December 2026). This is what I found:</p>
 	<ul>
 		<li><b>Sign in with ChatGPT:</b> OpenAI now lets apps use ChatGPT as a login, and even bill model usage to your
-			ChatGPT plan. But OpenAI's documentation says this doesn't give the app access to your conversations.</li>
-		<li><b>Compliance API:</b> it can retrieve ChatGPT conversations, but only for Enterprise workspaces, and it's
-			built for admins and audits, not for individuals connecting their own apps.</li>
-		<li><b>Apify actors:</b> the ChatGPT "conversation scrapers" on Apify only read conversations you've made public
-			with a share link. One actor analyses an export you upload, looking for forgotten ideas and contradicting
-			decisions, which is close to what I want. It still starts from a manual export.</li>
-		<li><b>Feature requests:</b> developers have been asking on OpenAI's community forum for read-only, OAuth-based
-			access to their own conversation history, and the requests are still open.</li>
+			ChatGPT plan. But <a href="https://developers.openai.com/siwc/token-sharing-open-source">OpenAI's
+				documentation</a> says this doesn't give the app access to your conversations.</li>
+		<li><b>Compliance API:</b> it can retrieve ChatGPT conversations, but it's offered to Enterprise workspaces for
+			admins and audits, not to individuals connecting their own apps.</li>
+		<li><b>Apify</b> (a marketplace of web scrapers): the ChatGPT conversation scrapers I found, such as <a
+				href="https://apify.com/maximedupre/chatgpt-conversation-scraper">this one</a>, only read conversations
+			you've made public with a share link. <a
+				href="https://apify.com/mxjarvis.builds2/conversation-organizer-mcp">Another</a> analyses an export you
+			upload, looking for forgotten ideas and contradicting decisions. That's close to what I want, but it still
+			starts from a manual export.</li>
+		<li><b>Feature requests:</b> developers have been asking on OpenAI's community forum for <a
+				href="https://community.openai.com/t/api-to-retrieve-chat-conversations-in-chatgpt/563302">read-only
+				API access</a> to their own conversation history, and to <a
+				href="https://community.openai.com/t/feature-request-allow-users-to-connect-their-actual-chatgpt-account-to-external-applications/1423874">connect
+				their ChatGPT account to other apps</a>.</li>
 	</ul>
 
 	<h3>Why the data export isn't enough</h3>
@@ -119,28 +122,26 @@
 			shelf life. If the system posts something I said two years ago, it may no longer be relevant, and I may not
 			even hold that view anymore. To post what I think now, it needs my conversations as they happen.</li>
 		<li>It's all or nothing. I can't share only my work projects and keep personal chats out.</li>
-		<li>There's no way to grant an app access and revoke it later. Once the file is out, it's out.</li>
+		<li>There's no way to grant an app access and revoke it later, because the app keeps its copy of the file.</li>
 	</ul>
 
 	<h3>Why doesn't this exist?</h3>
-	<p>I can only guess, but a few reasons seem likely:</p>
-	<ul>
-		<li><b>Lock-in.</b> Your history makes ChatGPT more useful to you over time. Letting it flow to other tools makes
-			it easier to leave.</li>
-		<li><b>Liability.</b> People share sensitive things with ChatGPT. Every third-party app with access is a new
-			way for that data to leak.</li>
-		<li><b>Not a priority yet.</b> The people asking are mostly developers, and building permissions and review
-			for this kind of data is hard to get right.</li>
-	</ul>
-	<p>Those are good reasons to build it carefully, not to never build it. Any version of this needs fine-grained
-		permissions, easy revocation, and a human approving everything before it's published. My X idea only works if
-		I review every post.</p>
+	<p>I can only guess. Your history makes ChatGPT more useful the longer you stay, so letting it flow to other tools
+		makes it easier to leave. And people share sensitive things with ChatGPT, so every connected app is a new way
+		for that data to leak. Those are reasons to build it carefully, not to never build it.</p>
 
-	<h3>An open question</h3>
-	<p>My conversation data belongs to me, and I should be able to point it at the tools I choose, the same way I can
-		with my email, calendar and code. If you know a way to do this today, or you're building anything that reads
-		chat history with the user's permission, I'd love to hear from you on <a
-			href="https://www.linkedin.com/in/avikalp-gupta">LinkedIn</a>.</p>
+	<h3>Would you use this, or build it?</h3>
+	<p>Here's roughly what I'd want:</p>
+	<ul>
+		<li><b>Read-only</b> access to my conversations, nothing else.</li>
+		<li><b>Scoped:</b> I pick the projects or chats an app can see.</li>
+		<li><b>Incremental:</b> the app can fetch what's new since its last sync.</li>
+		<li><b>Revocable</b> from my ChatGPT settings at any time.</li>
+	</ul>
+	<p>It could come from OpenAI, or from someone building a careful bridge on top of the export until OpenAI ships
+		it. I want to know whether other people want this too, and what they would build with it. If you'd use it,
+		would build it, or know of something that already does this, tell me in the comments wherever you found this
+		post, or on <a href="https://www.linkedin.com/in/avikalp-gupta">LinkedIn</a>.</p>
 
 	<div class="article-controls">
 		<a class="back-to-list" href="/blog">← Back to Articles</a>
