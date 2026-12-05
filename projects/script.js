@@ -20,7 +20,7 @@ function createProjectCard(project) {
 					` : ''}
 					<div class="project-links">
 						${project.links.map(link => `
-							<a href="${link.url}" target="_blank">${link.text}</a>
+							<a href="${link.url}" target="_blank"${link.download ? ' download' : ''}${link.trackKey ? ` data-track-key="${link.trackKey}"` : ''}>${link.text}</a>
 						`).join('')}
 					</div>
 				</div>
@@ -81,12 +81,35 @@ document.addEventListener('DOMContentLoaded', () => {
 			e.target.textContent = card.classList.contains('expanded') ? 'Show Less' : 'Learn More';
 		}
 
+		// Download tracking
+		const trackedLink = e.target.closest('a[data-track-key]');
+		if (trackedLink) {
+			trackDownload(trackedLink.dataset.trackKey);
+		}
+
 		// Hamburger menu
 		if (e.target.closest('.hamburger-menu')) {
 			document.querySelector('.nav-menu').classList.toggle('active');
 		}
 	});
 });
+
+// Download counts use the same self-hosted counter Worker as the blog (see /counter.js).
+// "<key>" counts every download; "<key>_unique" counts each browser once (localStorage, like counter.js).
+function trackDownload(key) {
+	const base = 'https://counter.avikalp.workers.dev/api/avikalpg.github.io/views/';
+	fetch(base + key, { keepalive: true })
+		.catch(err => console.error(`Download tracking failed: ${err}`));
+	const storageKey = `counter_unique_download_${key}`;
+	try {
+		if (localStorage.getItem(storageKey)) return;
+		localStorage.setItem(storageKey, '1');
+	} catch (e) {
+		// Private browsing: count it as unique
+	}
+	fetch(base + key + '_unique', { keepalive: true })
+		.catch(err => console.error(`Unique download tracking failed: ${err}`));
+}
 
 // Contact modal functions
 window.openContactModal = () => {

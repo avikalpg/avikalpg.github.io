@@ -1,0 +1,155 @@
+<html>
+
+<head>
+	<title>Idea: An API for My Own ChatGPT Conversations</title>
+	<meta name="article-id" content="20261204_idea_chatgpt_api_for_llms">
+	<meta name="title" content="Idea: An API for My Own ChatGPT Conversations">
+	<meta name="image" content="">
+	<meta name="description"
+		content="My ChatGPT history is the most honest record of how I think. Why can't I plug it into other tools, like one that turns my real thoughts into an online identity?">
+	<meta name="tags" content="tec, ent">
+	<meta name="date" content="4th December 2026">
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=TASA+Explorer:wght@600&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="../article_styles.css" />
+</head>
+
+<body class="article-full-view">
+	<h2>Idea: An API for My Own ChatGPT Conversations</h2>
+	<small id="publishDate"><!-- Autofilled from meta --></small>
+	<p>A while ago I typed this question into a search bar:</p>
+	<q>Is there an API for ChatGPT that I can use to extract my own conversations with ChatGPT using
+		authentication?</q>
+	<p>As far as I could find, the answer is still no (more on that below). You can request a data export from the settings
+		page, and a few minutes later you get a zip file by email with your conversations in a
+		<code>conversations.json</code> file. But there is no API where I sign in and let another app read my
+		conversation history, the way I can let an app read my Google Calendar or my GitHub repositories. This article
+		is about why I want one and what it could make possible.
+	</p>
+
+	<h3>My conversations are a record of how I think</h3>
+	<p>I don't polish what I type into ChatGPT the way I'd polish a blog post or a LinkedIn update. I think out loud.
+		I state half-formed opinions, test ideas, and push back when I disagree with an answer.</p>
+	<p>As I write this, my sidebar shows chats about revising a pitch deck, comparing catamaran hydrofoil designs, a
+		valuation cap, evaluating mutual funds and breaking down an insurance policy. There is even one titled "Online
+		Brand Building". Plenty of those chats are errands, like checking a tax calculation or drafting an email. But
+		mixed in with them are opinions I hold and have never published anywhere.</p>
+
+	<h3>A real example</h3>
+	<p>One of my most recent chats was about whether x1025 should stay in stealth or seek publicity. ChatGPT had
+		argued that publicity would help establish category leadership. Here is what I wrote back (the highlighted
+		part):</p>
+	<img src="res/20261204_chatgpt_category_leadership.webp" style="max-width: 100%;"
+		alt="My ChatGPT chat 'Compare Stealth Strategies', with this message highlighted: But I believe category leadership comes from execution and customer growth. So unless the publicity has a really significant impact on customer awareness or trust, I don't think it really matters for that objective. Correct me if I am wrong." />
+	<p>I didn't have to dig for this. It was in the second most recent chat in my history. The most recent one was a
+		plain search query with no opinion in it. ChatGPT's reply sharpened the idea: it said I was mostly right, and
+		separated <i>perceived</i> leadership from <i>actual</i> leadership. That exchange could become a post like
+		this:</p>
+	<blockquote>Category leadership comes from execution and customer growth. Publicity only helps if it changes how
+		many customers know about you or trust you. Otherwise it buys you perceived leadership, not the real kind.
+	</blockquote>
+	<p>No ghostwriting tool would have produced that post, because the opinion came from a real decision I was
+		weighing.</p>
+
+	<h3>What I'd build: an online identity from my real thoughts</h3>
+	<p>Picture an X (Twitter) profile that regularly posts insights like that one: specific views that came up while I
+		was working through real problems.</p>
+	<pre class="mermaid">
+		flowchart LR
+		chats[("My ChatGPT<br/>conversations")] --> api["Authenticated API<br/>(doesn't exist yet)"]:::missing
+		api --> extract["Find the beliefs I state,<br/>defend or adopt"]
+		extract --> review{"I review"}
+		review --> |Approve|post["Post on a<br/>regular schedule"]
+		review --> |Edit or reject|extract
+		post --> audience(("Followers who come<br/>for <b>my</b> ideas"))
+		classDef missing fill:#ffe0e0,stroke:#d95050,stroke-width:2px,color:#000000,stroke-dasharray: 5 5
+	</pre>
+	<center style="margin-top: -20px;"><strong>The pipeline I wish I could build</strong></center>
+	<p>Most of my best thinking never gets published. It sits in chat threads I never open again. A system that
+		surfaces those ideas and posts them consistently could help me build a following around my actual point of
+		view, without me having to become a full-time content creator.</p>
+
+	<h3>Whose ideas are they?</h3>
+	<p>An obvious objection: half of a ChatGPT history is ChatGPT talking. Shouldn't the extractor ignore everything
+		the AI says?</p>
+	<p>I don't think it's that simple. When I state a belief, it steers the rest of the conversation. And what ChatGPT
+		says back changes how I think, as it did with the perceived-versus-actual distinction above. The useful unit
+		is the exchange, not my messages alone. What the extractor should look for are positions I state, defend
+		against pushback, or explicitly adopt from the AI's reply. If I didn't engage with something the AI said, it
+		isn't mine.</p>
+
+	<h3>Why not use existing AI ghostwriting tools?</h3>
+	<p>There are plenty of tools that will write social media posts "in your voice". A good friend of mine uses one of
+		them, <a href="https://2pr.io">2pr.io</a>, together with Google Trends alerts to post about news in his
+		industry. He is often the first person in my feed to share a development, and that has earned him a following.
+		But when I read his posts, I learn what happened, not what he thinks about it. That makes him a reliable source
+		of news. It doesn't make him a thought leader. Here is a typical post (I've hidden his name and photo):</p>
+	<img src="res/20261204_2pr_news_post.webp" style="max-width: 100%;"
+		alt="A LinkedIn post summarising the DIFC consultation on amendments to its Data Protection Regulations: three proposed changes, a quote from DIFC's Chief Legal Officer, and a closing question asking readers whether they would support a mandatory Autonomous Systems Officer role." />
+	<p>It's accurate and well organised. It lists the three proposed changes, quotes an official, and ends by asking
+		readers where they stand. The one thing it never says is where <i>he</i> stands.</p>
+	<p>Their problem is the input. They work from writing samples and a list of topics, so they produce plausible
+		filler. The ingredient they're missing is a large, honest record of how a specific person reasons, and that's
+		what a conversation history is.</p>
+	<ul>
+		<li><b>Generic ghostwriting:</b> the AI comes up with the ideas and imitates your style.</li>
+		<li><b>What I want:</b> the ideas are already mine. The AI only finds them and formats them.</li>
+	</ul>
+
+	<h3>What exists today</h3>
+	<p>Before publishing this, I checked again (December 2026). This is what I found:</p>
+	<ul>
+		<li><b>Sign in with ChatGPT:</b> OpenAI now lets apps use ChatGPT as a login, and even bill model usage to your
+			ChatGPT plan. But OpenAI's documentation says this doesn't give the app access to your conversations.</li>
+		<li><b>Compliance API:</b> it can retrieve ChatGPT conversations, but only for Enterprise workspaces, and it's
+			built for admins and audits, not for individuals connecting their own apps.</li>
+		<li><b>Apify actors:</b> the ChatGPT "conversation scrapers" on Apify only read conversations you've made public
+			with a share link. One actor analyses an export you upload, looking for forgotten ideas and contradicting
+			decisions, which is close to what I want. It still starts from a manual export.</li>
+		<li><b>Feature requests:</b> developers have been asking on OpenAI's community forum for read-only, OAuth-based
+			access to their own conversation history, and the requests are still open.</li>
+	</ul>
+
+	<h3>Why the data export isn't enough</h3>
+	<p>An engineer's first reaction will be: just parse <code>conversations.json</code>. That works for a one-off
+		experiment, but not for the product I'm describing:</p>
+	<ul>
+		<li>The export is manual, so it goes stale the day after I download it. That matters because opinions have a
+			shelf life. If the system posts something I said two years ago, it may no longer be relevant, and I may not
+			even hold that view anymore. To post what I think now, it needs my conversations as they happen.</li>
+		<li>It's all or nothing. I can't share only my work projects and keep personal chats out.</li>
+		<li>There's no way to grant an app access and revoke it later. Once the file is out, it's out.</li>
+	</ul>
+
+	<h3>Why doesn't this exist?</h3>
+	<p>I can only guess, but a few reasons seem likely:</p>
+	<ul>
+		<li><b>Lock-in.</b> Your history makes ChatGPT more useful to you over time. Letting it flow to other tools makes
+			it easier to leave.</li>
+		<li><b>Liability.</b> People share sensitive things with ChatGPT. Every third-party app with access is a new
+			way for that data to leak.</li>
+		<li><b>Not a priority yet.</b> The people asking are mostly developers, and building permissions and review
+			for this kind of data is hard to get right.</li>
+	</ul>
+	<p>Those are good reasons to build it carefully, not to never build it. Any version of this needs fine-grained
+		permissions, easy revocation, and a human approving everything before it's published. My X idea only works if
+		I review every post.</p>
+
+	<h3>An open question</h3>
+	<p>My conversation data belongs to me, and I should be able to point it at the tools I choose, the same way I can
+		with my email, calendar and code. If you know a way to do this today, or you're building anything that reads
+		chat history with the user's permission, I'd love to hear from you on <a
+			href="https://www.linkedin.com/in/avikalp-gupta">LinkedIn</a>.</p>
+
+	<div class="article-controls">
+		<a class="back-to-list" href="/blog">← Back to Articles</a>
+	</div>
+</body>
+<script src="../article.js"></script>
+<script type="module">
+	import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+	mermaid.initialize({ startOnLoad: true });
+</script>
+
+</html>
