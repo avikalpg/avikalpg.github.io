@@ -13,7 +13,10 @@ const projectsData = {
 			fullDescription: "Wrong by Default collects the counterintuitive lessons that separate reliable AI products from impressive demos, making hard-earned product and engineering instincts easier to recognize and apply.",
 			techStack: ["AI Product Engineering", "Technical Writing"],
 			categories: ["ai-ml", "dev-tools"],
-			links: [{ text: "Read the guide", url: "https://wrongbydefault.com" }],
+			links: [
+				{ text: "Read the guide", url: "https://wrongbydefault.com" },
+				{ text: "Buy on Amazon", url: "https://www.amazon.com/dp/B0GZCY9CGF" }
+			],
 			featured: true
 		},
 		{
@@ -212,6 +215,25 @@ const projectsData = {
 			techStack: ["Android", "Java"],
 			categories: ["social"],
 			links: [{ text: "Report", url: "/archive/cs654/project/helper-cs654a-project.pdf" }]
+		},
+		{
+			title: "Critical Review Prompt for Nonfiction Writing",
+			shortDescription: "A prompt that turns an AI model into a harsh, specific reviewer for essays, blog posts and book chapters.",
+			fullDescription: "It scores a draft on 14 dimensions, from novelty and logic to memorability and brevity. It also flags the tells that make writing sound AI-generated: rhetorical sentence fragments, template contrasts, corporate verb soup and unscoped claims like \"everyone does this\". It checks every broad claim and labels it cite, narrow, soften or keep. I built it while writing the book <a href=\"https://wrongbydefault.com\" target=\"_blank\"><i>Wrong by Default: What AI Builders Know That Everyone Else Doesn't</i></a> and use it to review each chapter. I now also use it for every article on this blog.",
+			techStack: ["Prompt Engineering", "LLMs", "Writing"],
+			categories: ["ai-ml", "dev-tools"],
+			links: [
+				{
+					text: "Download (free)",
+					url: "/resources/REVIEW_PROMPT.md",
+					download: true,
+					trackKey: "download_review_prompt"
+				},
+				{
+					text: "The book: Wrong by Default",
+					url: "https://wrongbydefault.com"
+				}
+			]
 		},
 		{
 			title: "Games Collection",
