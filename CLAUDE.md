@@ -18,7 +18,7 @@ Personal website served by GitHub Pages straight from `master`. It is plain stat
 
 ## PWA
 
-The site is installable as a PWA: `manifest.webmanifest` and `sw.js` live at the root, and icons come from `images/icons/` (generated from `images/logos/avikalp_logo-highres.png`). Every page's `<head>` has the same block of icon, manifest and service-worker tags (see `blog/template.html`), so copy it into any new top-level page. `sw.js` is network-first; bump `CACHE_NAME` if you ever need to clear visitors' caches.
+The site is installable as a PWA: `manifest.webmanifest` and `sw.js` live at the root, and icons come from `images/icons/` (generated from `images/logos/avikalp_logo-highres.png`). The three main pages (`index.html`, `projects/index.html`, `blog/index.html`) carry the icon, manifest and service-worker tags in their `<head>`; copy that block into any new top-level page. Blog articles need none of it: browsers fetch `/favicon.ico` and `/apple-touch-icon.png` from the site root automatically, and `blog/article.js` registers the service worker. `sw.js` is network-first; bump `CACHE_NAME` if you ever need to clear visitors' caches.
 
 ## Blog workflow
 
