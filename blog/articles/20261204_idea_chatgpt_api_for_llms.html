@@ -50,14 +50,15 @@
 	</blockquote>
 	<p>A tool that only had my writing samples and a list of topics couldn't have produced that post, because the
 		opinion came from a real decision I was weighing.</p>
-	<p>You might object that part of that post came from ChatGPT, not me. True, and I think that's fine. I started
-		with a belief, the reply pushed on it, and I kept the part that held up. The rule I'd give an extractor is
+	<p>You might object that part of that post came from ChatGPT, not me. True, but the belief was mine before
+		ChatGPT replied. The reply pushed on it, and I kept the part that held up. The rule I'd give an extractor is
 		simple: if I stated it, defended it or agreed with it, it's mine. If I ignored it, it isn't.</p>
 	<p class="callout">If I stated it, defended it or agreed with it, it's mine.</p>
 
 	<h3>What I'd build: an online identity from my real thoughts</h3>
 	<p>Picture an X (Twitter) profile that regularly posts insights like that one: specific views that came up while I
-		was working through real problems.</p>
+		was working through real problems. I'm already doing a manual version of this: I recently started an Instagram
+		channel, <a href="https://www.instagram.com/contrarian.techie/">@contrarian.techie</a>, and I find ideas for its videos by scrolling through my recent chats.</p>
 	<pre class="mermaid">
 		flowchart LR
 		chats[("My ChatGPT<br/>conversations")] --> api["Authenticated API<br/>(doesn't exist yet)"]:::missing
@@ -81,7 +82,10 @@
 	<img src="res/20261204_2pr_news_post.webp" style="max-width: 100%;"
 		alt="A LinkedIn post summarising the DIFC consultation on amendments to its Data Protection Regulations: three proposed changes, a quote from DIFC's Chief Legal Officer, and a closing question asking readers whether they would support a mandatory Autonomous Systems Officer role." />
 	<p>It's accurate and well organised, but the one thing it never says is where <i>he</i> stands.</p>
-	<p class="callout">A news feed tells you what happened. A thought leader tells you what they think about it.</p>
+	<p>To be fair, what I'm describing would also produce scheduled posts written with AI help. The difference is
+		where the opinion comes from. In his posts, the tool picks the topic and nobody's view is in it. In mine, the
+		view was already in my chat before any post existed, and nothing goes out until I've read it and agreed with
+		it.</p>
 	<p>The problem is the input. The tools I've seen, 2pr.io included, work from news, writing samples and topics, so
 		they produce plausible posts with no point of view in them. What they're missing is a large, honest record of
 		how a specific person reasons, and a conversation history is exactly that.</p>
@@ -112,24 +116,23 @@
 	</ul>
 
 	<h3>Why the data export isn't enough</h3>
-	<p>Right now I do this by hand. I recently started an Instagram channel, and I've been scrolling through my
-		recent chats to find ideas for videos. It works, but it's exactly the kind of chore a program should do for me.
-	</p>
-	<p>The obvious way to automate it is to request the export (a zip with a <code>conversations.json</code> file)
+	<p>Scrolling through chats for my Instagram ideas works, but it's exactly the kind of chore a program should do
+		for me. The obvious way to automate it is to request the export (a zip with a <code>conversations.json</code> file)
 		every month and run a script on it. That has three problems:</p>
 	<ul>
 		<li><b>It's a chore.</b> Each export is a manual request from the settings page and a download link by email.
 			A system that's supposed to save me effort shouldn't depend on me remembering to do that.</li>
 		<li><b>It's all of my chats.</b> I could filter the file before handing it to an app, but I can't give the app
 			access to just my work projects, or take that access back later. Once the app has a copy, it keeps it.</li>
-		<li><b>It's always behind.</b> Even a monthly export lags by weeks, and that matters because opinions have a
-			shelf life. If the system posts something I said a long time ago, it may no longer be relevant, and I may not
+		<li><b>It's always behind.</b> Even a monthly export lags by weeks, and I'd want to post every week. If the
+			system posts something I said a long time ago, it may no longer be relevant, and I may not
 			believe it anymore.</li>
 	</ul>
 	<p class="callout">Opinions have a shelf life.</p>
 	<p>A browser extension that captures chats as I have them would fix the delay on my laptop, but not on my phone or
-		in the desktop app, and it can break whenever ChatGPT changes its page. People won't trust that with their
-		most private conversations.</p>
+		in the desktop app, and it can break whenever ChatGPT changes its page.</p>
+	<p>To be honest, a local script on a monthly export would make a decent first version, and I may build one. But
+		it would only ever be as current as my last export, which is why I'd still want the API.</p>
 
 	<h3>Why doesn't this exist?</h3>
 	<p>I can only guess. Your history makes ChatGPT more useful the longer you stay, so letting it flow to other tools
